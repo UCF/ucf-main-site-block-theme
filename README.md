@@ -1,46 +1,95 @@
-# {{My Project}}
+# UCF Main Site Block Theme
 
-{{Brief description of this theme}}.  Built as a child theme of the [UCF WordPress Theme](https://github.com/UCF/UCF-WordPress-Theme), using the [Athena Framework](https://ucf.github.io/Athena-Framework/).
+A child theme of the [UCF WordPress Block Theme](https://github.com/UCF/ucf-wordpress-block-theme)
+for the main [ucf.edu](https://www.ucf.edu/) site. It inherits every token, pattern, template
+and behavior from the parent and adds only what is specific to ucf.edu.
 
-## Quick links
+> **Status: scaffold.** The child theme loads, enqueues its stylesheet after the parent's and
+> builds clean. It adds nothing visible yet.
 
-* [**Theme Documentation**](https://github.com/UCF/{{My-Project}}/wiki)
-* [Development](#development)
-* [Contributing](#contributing)
+## Requirements
 
------
+-   WordPress 6.5+ (tested to 7.0)
+-   PHP 8.1+
+-   Node 22+ (see `.nvmrc`)
+-   Composer, for the PHP linter
+-   **The parent theme, [`ucf-wordpress-block-theme`](https://github.com/UCF/ucf-wordpress-block-theme),
+    installed in the same `themes/` directory.** WordPress will not activate this theme without it.
 
-## Documentation
+## Quick start
 
-Head over to the [{{My Project}} wiki](https://github.com/UCF/{{My-Project}}/wiki) for detailed information about this theme, installation instructions, and more.
+```bash
+nvm use
+npm install
+composer install
+npm run build
+```
 
------
+`npm run build` compiles `src/scss/main-site.scss` to `build/css/main-site.css`. **`build/` is
+committed** so the theme deploys without a build step; rebuild and commit it with any change
+under `src/`.
 
-## Development
+For a local WordPress to develop against (Docker required; installs the parent from GitHub):
 
-Note that compiled, minified css and js files are included within the repo.  Changes to these files should be tracked via git (so that users installing the theme using traditional installation methods will have a working theme out-of-the-box.)
+```bash
+npm run env:start
+```
 
-[Enabling debug mode](https://codex.wordpress.org/Debugging_in_WordPress) in your `wp-config.php` file is recommended during development to help catch warnings and bugs.
+## Scripts
 
-### Requirements
-* node v16+
-* gulp-cli
+| Command                | Does                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm run build`        | Compile the stylesheet. Run before committing `src/` changes |
+| `npm run watch`        | Recompile the stylesheet on change (expanded, for debugging) |
+| `npm run lint:js`      | ESLint                                                       |
+| `npm run lint:css`     | Stylelint                                                    |
+| `npm run lint:php`     | PHPCS (WordPress standard)                                   |
+| `npm run lint:version` | `style.css` and `package.json` versions agree                |
+| `npm run format`       | Prettier, write                                              |
+| `npm run format:check` | Prettier, check only                                         |
 
-### Instructions
-1. Clone the {{My-Project}} repo into your local development environment, within your WordPress installation's `themes/` directory: `git clone https://github.com/UCF/{{My-Project}}.git`
-2. `cd` into the new {{My-Project}} directory, and run `npm install` to install required packages for development into `node_modules/` within the repo
-3. Optional: If you'd like to enable [BrowserSync](https://browsersync.io) for local development, or make other changes to this project's default gulp configuration, copy `gulp-config.template.json`, make any desired changes, and save as `gulp-config.json`.
+## Where things live
 
-    To enable BrowserSync, set `sync` to `true` and assign `syncTarget` the base URL of a site on your local WordPress instance that will use this theme, such as `http://localhost/wordpress/my-site/`.  Your `syncTarget` value will vary depending on your local host setup.
+```
+functions.php          Loader only. Never append to it
+style.css              WordPress theme header: name, version, parent (Template:)
+theme.json             Overrides merged over the parent's theme.json. Empty to start
+includes/main-site/    Child PHP, one topic per file
+src/scss/              The child stylesheet, compiled to build/css/main-site.css
+build/                 Compiled output. Committed; never hand-edited
+tools/                 Build and check scripts
+```
 
-    The full list of modifiable config values can be viewed in `gulpfile.js` (see `config` variable).
-3. Run `gulp default` to process front-end assets.
-4. If you haven't already done so, create a new WordPress site on your development environment, and [install and activate theme dependencies](https://github.com/UCF/{{My-Project}}/wiki/Installation#installation-requirements).
-5. Set {{My Project}} as the active theme.
-6. Make sure you've completed [all theme configuration steps](https://github.com/UCF/{{My-Project}}/wiki/Installation#theme-configuration).
-7. Run `gulp watch` to continuously watch changes to scss and js files.  If you enabled BrowserSync in `gulp-config.json`, it will also reload your browser when scss or js files change.
+Templates, template parts and patterns all come from the parent. To change one for ucf.edu
+only, add a file at the same path here (`templates/page.html`, `parts/header.html`,
+`patterns/…`) and WordPress uses the child's copy.
 
+## Working in a child theme
+
+The parent's [docs/architecture.md](https://github.com/UCF/ucf-wordpress-block-theme/blob/main/docs/architecture.md)
+governs this theme too: the token escalation ladder, the role layer, patterns never naming a
+color, one topic per file in `includes/`. Read it before changing anything. Three things are
+specific to the child:
+
+-   **Reach for `theme.json` first.** The child's `theme.json` is merged over the parent's, so
+    a palette or spacing change is a few lines here and needs no CSS.
+-   **A child file at a parent path replaces the parent's file.** The parent loads its own
+    files with `get_theme_file_path()`, which checks the child first. A child
+    `includes/enqueue.php` or `build/css/main.css` would silently replace the parent's. That
+    is why child PHP lives in `includes/main-site/` and the stylesheet builds to
+    `main-site.css`. Only shadow a parent path on purpose.
+-   **Prefix with `ucf_main_site`.** The parent owns `ucf_theme`; PHPCS enforces the child's
+    prefix.
+
+## Versioning
+
+Bump `style.css` and `package.json` together; `npm run lint:version` checks they agree and
+gates CI.
 
 ## Contributing
 
-Want to submit a bug report or feature request?  Check out our [contributing guidelines](https://github.com/UCF/{{My-Project}}/blob/master/CONTRIBUTING.md) for more information.  We'd love to hear from you!
+Want to report a bug or request a feature? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

@@ -1,0 +1,37 @@
+{
+	"name": "ucf/ucf-main-site-block-theme",
+	"description": "A child theme of the UCF WordPress Block Theme for the main ucf.edu site.",
+	"type": "wordpress-theme",
+	"license": "GPL-3.0-or-later",
+	"homepage": "https://github.com/UCF/ucf-main-site-block-theme",
+	"authors": [
+		{
+			"name": "UCF Web Communications",
+			"homepage": "https://www.ucf.edu/"
+		}
+	],
+	"support": {
+		"issues": "https://github.com/UCF/ucf-main-site-block-theme/issues",
+		"source": "https://github.com/UCF/ucf-main-site-block-theme"
+	},
+	"require": {
+		"composer/installers": "~1.0"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf"
+	},
+	"config": {
+		"platform": {
+			"php": "8.1"
+		},
+		"allow-plugins": {
+			"composer/installers": true,
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	}
+}

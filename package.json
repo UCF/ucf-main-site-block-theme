@@ -1,31 +1,37 @@
 {
-  "private": true,
-  "devDependencies": {
-    "@babel/cli": "^7.17.6",
-    "@babel/core": "^7.17.5",
-    "@babel/eslint-parser": "^7.17.0",
-    "@babel/preset-env": "^7.16.11",
-    "babel-plugin-transform-es2015-modules-strip": "^0.1.2",
-    "browser-sync": "^2.27.8",
-    "eslint": "^8.11.0",
-    "gulp": "^4.0.2",
-    "gulp-autoprefixer": "^8.0.0",
-    "gulp-babel": "^8.0.0",
-    "gulp-clean-css": "^4.3.0",
-    "gulp-concat": "^2.6.1",
-    "gulp-eslint-if-fixed": "^1.0.0",
-    "gulp-eslint-new": "^1.4.2",
-    "gulp-include": "^2.4.1",
-    "gulp-rename": "^2.0.0",
-    "gulp-sass": "~5.1.0",
-    "gulp-sass-lint": "^1.4.0",
-    "gulp-sourcemaps": "^3.0.0",
-    "gulp-uglify": "^3.0.2",
-    "merge": "^2.1.1",
-    "sass": "^1.49.9",
-    "ucf-athena-framework": "^1.1.1"
-  },
-  "browserslist": [
-    "last 2 versions"
-  ]
+	"name": "ucf-main-site-block-theme",
+	"version": "1.0.0-alpha.1",
+	"description": "A child theme of the UCF WordPress Block Theme for the main ucf.edu site.",
+	"private": true,
+	"license": "GPL-3.0-or-later",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/UCF/ucf-main-site-block-theme.git"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "sass src/scss/main-site.scss build/css/main-site.css --style=compressed --no-source-map",
+		"watch": "sass --watch src/scss/main-site.scss build/css/main-site.css --style=expanded",
+		"lint:js": "wp-scripts lint-js tools --no-error-on-unmatched-pattern",
+		"lint:css": "wp-scripts lint-style \"src/scss/**/*.scss\"",
+		"lint:php": "composer lint",
+		"lint:version": "node tools/check-version.js",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:clean": "wp-env clean all"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.39.0",
+		"@wordpress/prettier-config": "^4.51.0",
+		"@wordpress/scripts": "^30.0.0",
+		"prettier": "npm:wp-prettier@3.0.3",
+		"sass": "^1.100.0"
+	},
+	"overrides": {
+		"typescript": "~5.3.3"
+	}
 }

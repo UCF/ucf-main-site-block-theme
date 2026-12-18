@@ -1,34 +1,44 @@
-# osx noise
-.DS_Store
-profile
-
-# xcode noise
-build/*
-*.mode1
-*.mode1v3
-*.mode2v3
-*.perspective
-*.perspectivev3
-*.pbxuser
-*.xcworkspace
-xcuserdata
-
-# svn & cvs
-.svn
-CVS
-=======
-*~
-._*
+# OS files
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# npm, bower, and other dependencies
-node_modules
-bower_components
-src/components/*
-gulp-config.json
-typings
+# Dependency directories
+node_modules/
+vendor/
+
+# composer.lock is deliberately NOT ignored. It pins PHPCS and the WordPress Coding
+# Standards, so every contributor and every CI run lints against the same rules.
+
+# Local environment files
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Source maps / Sass cache
+*.map
 .sass-cache/
 
-# debug files
-npm-debug.log
+# Test reports
+playwright-report/
+test-results/
+
+# wp-env writes its per-developer overrides here. `.wp-env.json` IS committed, but an
+# override file is local to one machine and must not be.
+.wp-env.override.json
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+
+# Note: build/ holds the compiled stylesheet and IS committed, so the theme deploys without
+# a build step. Everything in it is generated from src/; never edit it by hand. Rebuild with
+# `npm run build`.

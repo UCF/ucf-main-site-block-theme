@@ -1,0 +1,97 @@
+# Fast checks: every commit, every branch.
+#
+#   Blocking   build   — the stylesheet compiles, the two version headers agree, and the
+#                        committed build/ output matches the source it came from.
+#
+#   Advisory   quality — phpcs, eslint, stylelint, prettier. Reported, never gating; a style
+#                        finding is not the same claim as "this is broken".
+#
+# Mirrors the parent theme's ci.yml. There is no PHP unit job yet because there are no tests;
+# add one (and composer test) when includes/main-site/ grows logic worth testing.
+
+name: CI
+
+on:
+    push:
+        branches: ['**']
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        name: Build
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Version headers agree
+              run: npm run lint:version
+
+            - name: Build
+              run: npm run build
+
+            - name: build/ is up to date with src/
+              run: |
+                  if [ -n "$(git status --porcelain build/)" ]; then
+                    echo "::error::build/ is out of date. Run 'npm run build' and commit the result."
+                    git --no-pager diff --stat build/
+                    exit 1
+                  fi
+                  echo "build/ matches src/."
+
+    quality:
+        name: Code quality (advisory)
+        runs-on: ubuntu-latest
+        continue-on-error: true
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.2'
+                  coverage: none
+                  tools: composer:v2
+
+            - name: Set up Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
+            - name: Install dependencies
+              run: |
+                  composer install --prefer-dist --no-interaction --no-progress
+                  npm ci
+
+            - name: PHP coding standards
+              if: ${{ always() }}
+              run: composer run lint
+
+            - name: JavaScript
+              if: ${{ always() }}
+              run: npm run lint:js
+
+            - name: SCSS
+              if: ${{ always() }}
+              run: npm run lint:css
+
+            - name: Formatting
+              if: ${{ always() }}
+              run: npm run format:check

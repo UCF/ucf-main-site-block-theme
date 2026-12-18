@@ -1,0 +1,12 @@
+//
+// UCF Main Site Block Theme — child stylesheet.
+//
+// Compiles to build/css/main-site.css, loaded after the parent's build/css/main.css.
+//
+// Before writing a rule, go down the parent's escalation ladder (its docs/architecture.md):
+// a theme.json token, then an existing parent class or block style, then a core block
+// control. Write CSS here only when none of those can do it.
+//
+// Use the parent's custom properties (--wp--preset--*, --ucf-*) rather than literals, so
+// this file follows the parent when its values change.
+//

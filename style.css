@@ -1,16 +1,24 @@
 /*
-Theme Name: {{My Project}}
-Template: UCF-WordPress-Theme
+Theme Name: UCF Main Site Block Theme
+Theme URI: https://github.com/UCF/ucf-main-site-block-theme
+Template: ucf-wordpress-block-theme
 Author: UCF Web Communications
-Github Theme URI: https://github.com/UCF/{{My-Project}}
-Version: v0.0.0
+Author URI: https://www.ucf.edu/
+Github Theme URI: https://github.com/UCF/ucf-main-site-block-theme
+Description: A child theme of the UCF WordPress Block Theme for the main ucf.edu site. Inherits every token, pattern, template and behavior from the parent and adds only what is specific to ucf.edu.
+Requires at least: 6.5
+Tested up to: 7.0
+Requires PHP: 8.1
+Version: 1.0.0-alpha.1
+License: GPL-3.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+Text Domain: ucf-main-site-block-theme
+Update URI: https://packagist.org/packages/ucf/ucf-main-site-block-theme
+Tags: full-site-editing, block-patterns, one-column, custom-colors, custom-logo
 */
 
 /*
-This file exists to tell WordPress what our theme name and version number are.
-It is **not** a registered stylesheet in our theme, so it is not included in
-the site's header.
-
-Style overrides should be made in scss files, located in src/scss/, then
-compiled using gulp.
+This file exists only for its header, which tells WordPress the theme's name, version and
+parent. It is not enqueued. Styles live in src/scss/ and compile to build/css/main-site.css
+with `npm run build`.
 */
